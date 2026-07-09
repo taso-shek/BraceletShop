@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row my-4 align-items-center">
+    <div class="col-md-6 text-center">
+        <img src="{{ url_for('static', filename='images/' + product.image_url) }}" alt="{{ product.title }}" class="img-fluid rounded shadow" style="max-height: 400px; object-fit: cover;">
+    </div>
+    <div class="col-md-6">
+        <h2 class="font-weight-bold text-dark mb-3">{{ product.title }}</h2>
+        <h4 class="text-success font-weight-bold mb-4">{{ product.price }} ₾</h4>
+        <p class="lead text-secondary" style="line-height: 1.6;">{{ product.description }}</p>
+        
+        <hr class="my-4">
+        
+        <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-primary btn-lg btn-block shadow-sm">
+            🛒 კალათაში დამატება
+        </a>
+        <a href="{{ url_for('home') }}" class="btn btn-outline-secondary btn-block mt-2">
+            უკან კატალოგში დაბრუნება
+        </a>
+    </div>
+</div>
+{% endblock %}

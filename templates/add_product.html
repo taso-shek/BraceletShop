@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h3 class="text-center mb-4">ახალი სამაჯურის დამატება ბაზაში</h3>
+        <form method="POST" action="">
+            {{ form.hidden_tag() }}
+            <div class="form-group">
+                {{ form.title.label(class="form-control-label font-weight-bold") }}
+                {{ form.title(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.description.label(class="form-control-label font-weight-bold") }}
+                {{ form.description(class="form-control", rows="4") }}
+            </div>
+            <div class="form-group">
+                {{ form.price.label(class="form-control-label font-weight-bold") }}
+                {{ form.price(class="form-control") }}
+            </div>
+            <div class="form-group">
+                {{ form.image_url.label(class="form-control-label font-weight-bold") }}
+                {{ form.image_url(class="form-control") }}
+                <small class="form-text text-muted">სურათი წინასწარ უნდა იყოს ჩაგდებული static/images საქაღალდეში.</small>
+            </div>
+            <div class="form-group mt-4">
+                {{ form.submit(class="btn btn-success btn-block") }}
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

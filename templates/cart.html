@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3 class="mb-4 font-weight-bold">🛒 თქვენი კალათა</h3>
+
+{% if products %}
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover bg-white rounded">
+            <thead class="thead-dark">
+                <tr>
+                    <th>სამაჯური</th>
+                    <th>დასახელება</th>
+                    <th>ფასი</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr>
+                    <td>
+                        <img src="{{ url_for('static', filename='images/' + product.image_url) }}" style="width: 60px; height: 60px; object-fit: cover;" class="rounded">
+                    </td>
+                    <td class="align-middle font-weight-bold">{{ product.title }}</td>
+                    <td class="align-middle text-success font-weight-bold">{{ product.price }} ₾</td>
+                </tr>
+                {% endfor %}
+                <tr class="table-light">
+                    <td colspan="2" class="text-right font-weight-bold py-3">სულ გადასახდელი:</td>
+                    <td class="text-success font-weight-bold py-3" style="font-size: 1.2rem;">{{ total_price }} ₾</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="d-flex justify-content-end mt-4">
+        <a href="{{ url_for('home') }}" class="btn btn-outline-secondary mr-2 px-4">კატალოგში დაბრუნება</a>
+        <a href="{{ url_for('checkout') }}" class="btn btn-success btn-lg px-5 shadow-sm">შეკვეთის გაფორმება</a>
+    </div>
+{% else %}
+    <div class="text-center py-5">
+        <p class="text-muted lead">თქვენი კალათა ცარიელია.</p>
+        <a href="{{ url_for('home') }}" class="btn btn-primary px-4 mt-2">გადადი კატალოგზე</a>
+    </div>
+{% endif %}
+{% endblock %}
